@@ -31,22 +31,26 @@ public final class WidgetViews {
   private static void renderRow(RemoteViews v, int barId, int pctId, int restId,
       UsageFetcher.Line l, boolean fresh) {
     // bar fill = REMAINING (colored, grows rightward via clip gravity=right), black = used
+    // !fresh = showing last-good fallback -> rest rendered dim as "may be outdated" hint
     int fill = 0;
+    int pctColor = 0xFFF2F2F2;
     String pct = "", rest = "wait…";
     if (l != null && l.ok && l.usedPct >= 0) {
       int used = Math.max(0, Math.min(100, l.usedPct));
       fill = 100 - used;
       pct = (100 - used) + "%";
       String cd = countdown(l.resetAt);
-      rest = (cd.isEmpty() ? "" : " · " + cd) + (fresh ? "" : " · stale");
+      rest = cd.isEmpty() ? "" : " · " + cd;
     } else if (l != null && l.ok) {
       pct = "—";
-      rest = fresh ? "" : " · stale";
+      rest = "";
     } else if (l != null) {
       rest = shortErr(l.error);
     }
+    if (!fresh) pctColor = 0xFF888888;
     v.setInt(barId, "setProgress", fill);
     v.setTextViewText(pctId, pct);
+    v.setTextColor(pctId, pctColor);
     v.setTextViewText(restId, rest);
   }
 
