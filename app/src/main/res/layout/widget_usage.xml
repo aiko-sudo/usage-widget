@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="2dp"
+    android:background="@android:color/transparent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="42dp"
+            android:text="GLM"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <ProgressBar
+            android:id="@+id/glm_bar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bar_right"
+            android:progressTint="#C58AF9"
+            android:progressBackgroundTint="#26000000"
+            android:indeterminate="false" />
+
+        <TextView
+            android:id="@+id/glm_pct"
+            android:layout_width="25dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:gravity="end"
+            android:text=""
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <TextView
+            android:id="@+id/glm_rest"
+            android:layout_width="64dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="wait…"
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="42dp"
+            android:text="Codex"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <ProgressBar
+            android:id="@+id/codex_bar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bar_right"
+            android:progressTint="#00E676"
+            android:progressBackgroundTint="#26000000"
+            android:indeterminate="false" />
+
+        <TextView
+            android:id="@+id/codex_pct"
+            android:layout_width="25dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:gravity="end"
+            android:text=""
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <TextView
+            android:id="@+id/codex_rest"
+            android:layout_width="64dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="wait…"
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="42dp"
+            android:text="AGY"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <ProgressBar
+            android:id="@+id/agy_bar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bar_right"
+            android:progressTint="#40C4FF"
+            android:progressBackgroundTint="#26000000"
+            android:indeterminate="false" />
+
+        <TextView
+            android:id="@+id/agy_pct"
+            android:layout_width="25dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:gravity="end"
+            android:text=""
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <TextView
+            android:id="@+id/agy_rest"
+            android:layout_width="64dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="wait…"
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+    </LinearLayout>
+</LinearLayout>

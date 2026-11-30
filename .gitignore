@@ -1,0 +1,11 @@
+# local build / host-specific files (never commit)
+local.properties
+secrets.properties
+build/
+.gradle/
+__pycache__/
+.fuse_hidden*
+*.fuse_hidden*
+# server runtime state
+server/config.json
+access.log*

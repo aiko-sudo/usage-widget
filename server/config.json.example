@@ -1,0 +1,5 @@
+{
+  "port": 8630,
+  "token": "<run: python3 -c \"import secrets; print(secrets.token_hex(16))\">",
+  "zaiApiKey": "<optional; or set ZAI_API_KEY env var>"
+}

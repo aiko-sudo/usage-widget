@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+// Credentials/endpoint prefill comes from an untracked file so the project
+// tree stays free of host-specific secrets (see README).
+def secrets = new Properties()
+def sf = rootProject.file('secrets.properties')
+if (sf.exists()) sf.withInputStream { secrets.load(it) }
+
+android {
+    namespace 'app.usagewidget'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.usagewidget'
+        minSdk 26
+        targetSdk 34
+        versionCode 19
+        versionName '1.18'
+        buildConfigField 'String', 'SERVER_DEFAULT', '"' + secrets.getProperty('serverUrl', '') + '"'
+        buildConfigField 'String', 'BACKUP_DEFAULT', '"' + secrets.getProperty('backupUrl', '') + '"'
+        buildConfigField 'String', 'TOKEN_DEFAULT', '"' + secrets.getProperty('token', '') + '"'
+    }
+
+    buildFeatures { buildConfig true }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
