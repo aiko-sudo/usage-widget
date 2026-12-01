@@ -46,6 +46,7 @@ public final class UsageFetcher {
     public Line glm = new Line();
     public Line codex = new Line();
     public Line agy = new Line();
+    public Line nb = new Line();
     public String error = "";
   }
 
@@ -57,11 +58,13 @@ public final class UsageFetcher {
     parseGlm(root.optJSONObject("glm"), snap.glm);
     parseCodex(root.optJSONObject("codex"), snap.codex);
     parseAgy(root.optJSONObject("agy"), snap.agy);
-    if (!snap.glm.ok && !snap.codex.ok && !snap.agy.ok) {
+    parseNb(root.optJSONObject("nb"), snap.nb);
+    if (!snap.glm.ok && !snap.codex.ok && !snap.agy.ok && !snap.nb.ok) {
       String e1 = root.optJSONObject("glm") == null ? "" : root.optJSONObject("glm").optString("error");
       String e2 = root.optJSONObject("codex") == null ? "" : root.optJSONObject("codex").optString("error");
       String e3 = root.optJSONObject("agy") == null ? "" : root.optJSONObject("agy").optString("error");
-      snap.error = firstNonEmpty(e1, e2, e3, "no data");
+      String e4 = root.optJSONObject("nb") == null ? "" : root.optJSONObject("nb").optString("error");
+      snap.error = firstNonEmpty(e1, e2, e3, e4, "no data");
     }
     return snap;
   }
@@ -91,6 +94,15 @@ public final class UsageFetcher {
   }
 
   private static void parseAgy(JSONObject j, Line out) {
+    if (j == null) { out.error = "missing"; return; }
+    out.ok = j.optBoolean("ok", false);
+    if (j.has("usedPct") && !j.isNull("usedPct")) out.usedPct = j.optInt("usedPct", -1);
+    if (j.has("resetAt") && !j.isNull("resetAt")) out.resetAt = j.optLong("resetAt", 0);
+    out.plan = j.optString("plan", "");
+    out.error = j.optString("error", "");
+  }
+
+  private static void parseNb(JSONObject j, Line out) {
     if (j == null) { out.error = "missing"; return; }
     out.ok = j.optBoolean("ok", false);
     if (j.has("usedPct") && !j.isNull("usedPct")) out.usedPct = j.optInt("usedPct", -1);

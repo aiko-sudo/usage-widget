@@ -14,8 +14,8 @@ android {
         applicationId 'app.usagewidget'
         minSdk 26
         targetSdk 34
-        versionCode 25
-        versionName '1.24'
+        versionCode 26
+        versionName '1.25'
         buildConfigField 'String', 'SERVER_DEFAULT', '"' + secrets.getProperty('serverUrl', '') + '"'
         buildConfigField 'String', 'BACKUP_DEFAULT', '"' + secrets.getProperty('backupUrl', '') + '"'
         buildConfigField 'String', 'TOKEN_DEFAULT', '"' + secrets.getProperty('token', '') + '"'

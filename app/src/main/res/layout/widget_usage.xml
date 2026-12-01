@@ -182,4 +182,63 @@
             android:shadowDy="1"
             android:shadowRadius="2" />
     </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="42dp"
+            android:text="NB"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <ProgressBar
+            android:id="@+id/nb_bar"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_weight="1"
+            android:max="100"
+            android:progress="0"
+            android:progressDrawable="@drawable/bar_right"
+            android:progressTint="#F9AB00"
+            android:progressBackgroundTint="#26000000"
+            android:indeterminate="false" />
+
+        <TextView
+            android:id="@+id/nb_pct"
+            android:layout_width="25dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="11dp"
+            android:gravity="end"
+            android:text=""
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+
+        <TextView
+            android:id="@+id/nb_rest"
+            android:layout_width="56dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="wait…"
+            android:textSize="11sp"
+            android:textColor="#F2F2F2"
+            android:shadowColor="#88000000"
+            android:shadowDy="1"
+            android:shadowRadius="2" />
+    </LinearLayout>
 </LinearLayout>

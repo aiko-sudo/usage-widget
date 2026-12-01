@@ -22,11 +22,11 @@ public final class Refresher {
       Prefs.putLong(ctx, "last_try_ts", now);
 
       UsageFetcher.Snap snap = tryFetch(Prefs.serverUrl(ctx), Prefs.token(ctx));
-      if (snap == null || (!snap.glm.ok && !snap.codex.ok)) {
+      if (snap == null || (!snap.glm.ok && !snap.codex.ok && !snap.nb.ok)) {
         String backup = Prefs.backupUrl(ctx);
         if (!backup.isEmpty()) {
           UsageFetcher.Snap s2 = tryFetch(backup, Prefs.token(ctx));
-          if (s2 != null && (s2.glm.ok || s2.codex.ok)) snap = s2;
+          if (s2 != null && (s2.glm.ok || s2.codex.ok || s2.nb.ok)) snap = s2;
         }
       }
 
@@ -35,6 +35,7 @@ public final class Refresher {
         if (snap.glm.ok) Prefs.put(ctx, "last_glm", snap.glm.encode());
         if (snap.codex.ok) Prefs.put(ctx, "last_codex", snap.codex.encode());
         if (snap.agy.ok) Prefs.put(ctx, "last_agy", snap.agy.encode());
+        if (snap.nb.ok) Prefs.put(ctx, "last_nb", snap.nb.encode());
         Prefs.putLong(ctx, "last_ok_ts", now);
       }
 
@@ -53,6 +54,7 @@ public final class Refresher {
       s.error = e.getMessage() == null ? "error" : e.getMessage();
       s.glm.error = s.error;
       s.codex.error = s.error;
+      s.nb.error = s.error;
       return s;
     }
   }

@@ -57,21 +57,24 @@ public final class WidgetViews {
   public static RemoteViews build(Context ctx, UsageFetcher.Snap snap) {
     RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_usage);
 
-    UsageFetcher.Line glmGood = null, codexGood = null, agyGood = null;
+    UsageFetcher.Line glmGood = null, codexGood = null, agyGood = null, nbGood = null;
     boolean fresh = true;
-    if (snap == null || (!snap.glm.ok && !snap.codex.ok && !snap.agy.ok)) {
+    if (snap == null || (!snap.glm.ok && !snap.codex.ok && !snap.agy.ok && !snap.nb.ok)) {
       fresh = false;
       glmGood = UsageFetcher.Line.decode(Prefs.getString(ctx, "last_glm", null));
       codexGood = UsageFetcher.Line.decode(Prefs.getString(ctx, "last_codex", null));
       agyGood = UsageFetcher.Line.decode(Prefs.getString(ctx, "last_agy", null));
+      nbGood = UsageFetcher.Line.decode(Prefs.getString(ctx, "last_nb", null));
     }
     UsageFetcher.Line glm = snap != null && snap.glm.ok ? snap.glm : glmGood;
     UsageFetcher.Line codex = snap != null && snap.codex.ok ? snap.codex : codexGood;
     UsageFetcher.Line agy = snap != null && snap.agy.ok ? snap.agy : agyGood;
+    UsageFetcher.Line nb = snap != null && snap.nb.ok ? snap.nb : nbGood;
 
     renderRow(v, R.id.glm_bar, R.id.glm_pct, R.id.glm_rest, glm, fresh);
     renderRow(v, R.id.codex_bar, R.id.codex_pct, R.id.codex_rest, codex, fresh);
     renderRow(v, R.id.agy_bar, R.id.agy_pct, R.id.agy_rest, agy, fresh);
+    renderRow(v, R.id.nb_bar, R.id.nb_pct, R.id.nb_rest, nb, fresh);
 
     Intent force = new Intent(ctx, TickReceiver.class);
     force.setAction(TickReceiver.ACTION_FORCE);
